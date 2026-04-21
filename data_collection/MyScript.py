@@ -13,7 +13,7 @@ if not API_key:
     raise ValueError("API_KEY not found in .env file")
 
 # Path to the SQLite database (relative to this script's location)
-DATABASE_PATH = Path(__file__).parent.parent / "database" / "weather_data.db"
+DATABASE_PATH = Path("/mnt/synology/weather_data.db")
 
 # Set array of towns to search through
 towns = ["Toms River", "West Long Branch"]

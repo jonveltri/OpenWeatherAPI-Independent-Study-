@@ -10,8 +10,24 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from models import WeatherData
 
-# Database path - adjust this to the actual path on Synology NAS
-DATABASE_PATH = Path(__file__).parent.parent / "database" / "weather_data.db"
+DATABASE_PATH = Path("/mnt/synology/weather_data.db")
+
+def init_db():
+    DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(DATABASE_PATH)
+    conn.execute('''
+        CREATE TABLE IF NOT EXISTS weather_data (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            city TEXT NOT NULL,
+            temperature REAL,
+            humidity REAL,
+            wind_speed REAL,
+            description TEXT,
+            timestamp TEXT
+        )
+    ''')
+    conn.commit()
+    conn.close()
 
 # Get a database connection
 def get_db_connection():

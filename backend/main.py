@@ -8,14 +8,25 @@ import os
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 # Imports functions from database.py to query the DB
-from database import get_latest_weather, get_weather_history, get_weather_by_city
+from database import get_latest_weather, get_weather_history, get_weather_by_city, init_db
 from models import WeatherResponse
+
+init_db()
 
 # Creates FastAPI app with some info
 app = FastAPI(
     title = "Weather Data API",
     description = "API for weather data collection and visualization system",
     version = "1.0.0"
+)
+
+# Allows the frontend to make requests to this API
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 # Endpoints
@@ -42,7 +53,6 @@ async def get_history(
 
 @app.get("/weather/city/{city}", response_model=WeatherResponse)
 async def get_city_weather(city: str):
-    """Get weather data for a specific city."""
     try:
         data = get_weather_by_city(city)
         if not data:
@@ -55,5 +65,4 @@ async def get_city_weather(city: str):
 
 @app.get("/health")
 async def health_check():
-    """Health check endpoint."""
     return {"status": "healthy", "service": "weather-api"}

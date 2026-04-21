@@ -43,4 +43,3 @@ This is my independent study project. It collects weather data from OpenWeatherM
 ## What's left
 
 - Frontend dashboard
-- Deployment to NAS + Raspberry Pi
